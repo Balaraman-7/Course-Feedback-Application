@@ -1,0 +1,66 @@
+<html>
+    <head>
+        <title>Course Feedback System</title>
+    </head>
+    <style>
+        .title{
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            margin-top: 30px;
+        }
+        .course_name,.faculty,.rating,.comment{
+            font-size: 24px;
+        }
+        .select,.faculty_name,.rating_input{
+            font-size: 20px;
+            margin-bottom: 30px;
+
+        }
+        .comment{
+            margin-bottom: 20px;
+        }
+    </style>
+    <body>
+        <div class="title">Course Feedback System</div>
+        <form onsubmit="validation()">
+            <label class="course_name">Course Name:</label>
+            <select class="select" id="select">
+                <option>--- Select a course ---</option>
+                <option>Web Development</option>
+                <option>Java</option>
+                <option>Python</option>
+                <option>MySQL</option>
+            </select>
+            <br>
+            <label class="faculty">Faculty name:</label>
+            <input type="text" class="faculty_name" id="faculty" placeholder="Enter your Faculty Name" style="width: 300px; text-align: center;">
+            <br>
+            <label class="rating">Rating (1-5):</label>      
+            <input type="number" max="5" min="1" class="rating_input" style="width: 75px;" id="rating">  
+            <br>
+            <label class="comment">Comments:</label><br>
+            <textarea id="text" placeholder="Enter your commets here..." style="width:600px; height:100px; font-size: 23px; margin-bottom: 30px;"></textarea>
+            <br>
+            <input type="submit" style="width: 200px; font-size: 23px;">
+        </form>
+    </body>
+    <script>
+        function validation()
+        {
+          let course = document.getElementById("select").value;
+          let faculty = document.getElementById("faculty").value;
+          let rating = document.getElementById("rating").value;
+          let text = document.getElementById("text").value;
+            if(course===""||faculty===""||rating===""||text==="")
+            {
+                alert("All sections must be filled!");
+                return false;
+            }
+            alert("Feedback send successfully!");
+            return true;
+        }
+    </script>
+</html>
+
